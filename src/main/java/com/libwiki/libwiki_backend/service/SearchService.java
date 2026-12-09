@@ -1,7 +1,7 @@
 package com.libwiki.libwiki_backend.service;
 
-import com.libwiki.backend.dto.SearchResponse;
-import com.libwiki.backend.dto.SearchResultItem;
+import com.libwiki.libwiki_backend.dto.SearchResponse;
+import com.libwiki.libwiki_backend.dto.SearchResultItem;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
