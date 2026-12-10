@@ -2,30 +2,25 @@ package com.libwiki.libwiki_backend.controller;
 
 import com.libwiki.libwiki_backend.dto.CreateNoteRequest;
 import com.libwiki.libwiki_backend.dto.NoteResponse;
+import com.libwiki.libwiki_backend.service.NoteService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
-
 @RestController
 @RequestMapping("/notes")
 public class NoteController {
 
+    private final NoteService noteService;
+
+    public NoteController(NoteService noteService) {
+        this.noteService = noteService;
+    }
+
     @PostMapping
     public ResponseEntity<NoteResponse> createNote(@Valid @RequestBody CreateNoteRequest request) {
-        NoteResponse response = new NoteResponse(
-                1L,
-                request.title(),
-                request.body(),
-                request.files(),
-                request.tags(),
-                request.author(),
-                request.reviewDate(),
-                LocalDate.now()
-        );
-        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        return ResponseEntity.status(HttpStatus.CREATED).body(noteService.create(request));
     }
 
     @PutMapping("/{id}")
@@ -33,16 +28,6 @@ public class NoteController {
             @PathVariable Long id,
             @Valid @RequestBody CreateNoteRequest request
     ) {
-        NoteResponse response = new NoteResponse(
-                id,
-                request.title(),
-                request.body(),
-                request.files(),
-                request.tags(),
-                request.author(),
-                request.reviewDate(),
-                LocalDate.now()
-        );
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(noteService.update(id, request));
     }
 }
