@@ -9,4 +9,6 @@ public interface CommitRepository extends JpaRepository<CommitRecord, String> {
 
     List<CommitRecord> findByAuthorIgnoreCase(String author);
 
+    List<CommitRecord> findByMessageContainingIgnoreCaseOrTicketContainingIgnoreCase(String message, String ticket);
+
 }
